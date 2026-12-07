@@ -16,9 +16,33 @@
         "type": "github"
       }
     },
+    "patchelf": {
+      "inputs": {
+        "flake-parts": [],
+        "git-hooks-nix": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793396172,
+        "narHash": "sha256-jeHuH5wi8yEs148ApY636xkVhp4jT5tRZHTluW4AQtY=",
+        "owner": "NixOS",
+        "repo": "patchelf",
+        "rev": "2b4b49d36b62690860414dd127f567be4f1f3208",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "0.19.3",
+        "repo": "patchelf",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "patchelf": "patchelf"
       }
     }
   },

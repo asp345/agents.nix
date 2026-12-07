@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   makeWrapper,
   patchelf,
   ripgrep,
@@ -18,15 +17,6 @@ let
       aarch64-linux = "linux-arm64";
     }
     .${stdenv.hostPlatform.system};
-  patchelf' = patchelf.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [
-      (fetchpatch {
-        url = "https://github.com/NixOS/patchelf/commit/52fd21df79d6631799db20b17c2d23121e1eb176.patch";
-        includes = [ "src/patchelf.cc" ];
-        hash = "sha256-4Z7TyktsTkl1eDNS9JUErpBMaVZsJ+kvEDNAa6AVZ5Y=";
-      })
-    ];
-  });
 in
 stdenv.mkDerivation {
   pname = "opencode";
@@ -49,7 +39,7 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 bin/opencode $out/libexec/opencode
-    ${lib.getExe patchelf'} \
+    ${lib.getExe' patchelf "patchelf"} \
       --force-rpath --set-rpath ${
         lib.makeLibraryPath [
           stdenv.cc.cc.lib
@@ -58,7 +48,7 @@ stdenv.mkDerivation {
         ]
       } \
       $out/libexec/opencode
-    ${lib.getExe patchelf'} \
+    ${lib.getExe' patchelf "patchelf"} \
       --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
       $out/libexec/opencode
     makeWrapper $out/libexec/opencode $out/bin/opencode \

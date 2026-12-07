@@ -3,8 +3,15 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+  inputs.patchelf = {
+    url = "github:NixOS/patchelf/0.19.3";
+    inputs.nixpkgs.follows = "nixpkgs";
+    inputs.flake-parts.follows = "";
+    inputs.git-hooks-nix.follows = "";
+  };
+
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, patchelf, ... }:
     let
       inherit (nixpkgs) lib;
       forAllSystems = lib.genAttrs [
@@ -17,7 +24,9 @@
         omp = pkgs.callPackage ./packages/omp/package.nix { };
         dsh = pkgs.callPackage ./packages/dsh/package.nix { };
         claude-code = pkgs.callPackage ./packages/claude-code/package.nix { };
-        opencode = pkgs.callPackage ./packages/opencode/package.nix { };
+        opencode = pkgs.callPackage ./packages/opencode/package.nix {
+          patchelf = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
+        };
         magpie = pkgs.callPackage ./packages/magpie/package.nix { };
         codex = pkgs.callPackage ./packages/codex/package.nix { };
         cua-driver = pkgs.callPackage ./packages/cua-driver/package.nix { };
