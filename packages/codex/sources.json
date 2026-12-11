@@ -1,7 +1,7 @@
 {
-  "version": "0.175.0",
+  "version": "0.177.1",
   "hashes": {
-    "x86_64-unknown-linux-musl": "sha256-ntIRC08KJ5L6p+5aa+wsVsFCBEcK/73vDwPEwYQpnEI=",
-    "aarch64-unknown-linux-musl": "sha256-wKIwmK4jXLQzbgT+hqGdwP/IG8vMB/fBzF453IjhG60="
+    "x86_64-unknown-linux-musl": "sha256-AwTlw/+DtHoqprpkeZucX8u5St4ZxhKa+hC2SQDhVNU=",
+    "aarch64-unknown-linux-musl": "sha256-5i4tFhDW2YrteIXoj3BC+dd/lNzU2/RPb941uevVgYY="
   }
 }
