@@ -7,6 +7,7 @@
   nodejs,
   pnpm,
   git,
+  zlib,
 }:
 
 let
@@ -31,7 +32,7 @@ buildNpmPackage {
     makeWrapper
   ];
 
-  buildInputs = [ stdenv.cc.cc.lib ];
+  buildInputs = [ stdenv.cc.cc.lib zlib ];
 
   autoPatchelfIgnoreMissingDeps = [
     "libc.musl-x86_64.so.1"
