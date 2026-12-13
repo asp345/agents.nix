@@ -53,6 +53,7 @@
 
       overlays.default = final: _prev: callPackages final;
 
+      homeManagerModules.codex = import ./modules/codex.nix;
       homeManagerModules.magpie = import ./modules/magpie.nix;
     };
 }
