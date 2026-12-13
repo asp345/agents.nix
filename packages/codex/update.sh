@@ -14,7 +14,7 @@ fi
 
 hashes='{}'
 for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
-  digest=$(jq -r --arg name "codex-$target.tar.gz" '.assets[] | select(.name == $name) | .digest' <<<"$release")
+  digest=$(jq -r --arg name "codex-package-$target.tar.gz" '.assets[] | select(.name == $name) | .digest' <<<"$release")
   hash=$(nix hash convert --hash-algo sha256 --to sri "${digest#sha256:}")
   hashes=$(jq --arg target "$target" --arg hash "$hash" '.[$target] = $hash' <<<"$hashes")
 done
