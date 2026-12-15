@@ -7,6 +7,7 @@
   libx11,
   libxi,
   libxkbcommon,
+  libxtst,
 }:
 
 let
@@ -36,6 +37,7 @@ stdenv.mkDerivation {
     libx11
     libxi
     libxkbcommon
+    libxtst
   ];
 
   dontConfigure = true;
