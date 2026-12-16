@@ -3,7 +3,6 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  makeWrapper,
 }:
 
 let
@@ -28,7 +27,6 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [
     autoPatchelfHook
-    makeWrapper
   ];
 
   buildInputs = [ stdenv.cc.cc.lib ];
@@ -40,8 +38,19 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 antigravity $out/libexec/antigravity
-    makeWrapper $out/libexec/antigravity $out/bin/agy \
-      --set AGY_CLI_DISABLE_AUTO_UPDATE true
+    install -d $out/bin
+    # --disable-telemetry is only defined on the acp subcommand; the root
+    # command rejects it when a subcommand is present.
+    cat > $out/bin/agy <<EOF
+    #!${stdenv.shell}
+    export AGY_CLI_DISABLE_AUTO_UPDATE=true
+    if [ "\''${1-}" = acp ]; then
+      shift
+      exec $out/libexec/antigravity acp --disable-telemetry "\$@"
+    fi
+    exec $out/libexec/antigravity "\$@"
+    EOF
+    chmod +x $out/bin/agy
     runHook postInstall
   '';
 
@@ -49,6 +58,7 @@ stdenv.mkDerivation {
   installCheckPhase = ''
     runHook preInstallCheck
     HOME=$TMPDIR $out/bin/agy --version | grep -F "${sources.version}"
+    HOME=$TMPDIR $out/bin/agy acp --help 2>&1 | grep -F -- '--disable-telemetry'
     runHook postInstallCheck
   '';
 
