@@ -1,7 +1,7 @@
 {
-  "version": "2.1.348",
+  "version": "2.1.350",
   "hashes": {
-    "linux-x64": "sha512-Iv4CYqkqq2qW5HaucNXZxc+iww//KiZqpgjoKRm/uT4NcXxSGJAdCUE5t2MCar7K9L5N+UuRb3G+L3Awvea9qQ==",
-    "linux-arm64": "sha512-Kpsvt0sh+f5D6ooHtRpGaAMXiwgVCu1Kit99ru10BvZJ1AI/8Q5Od0GmBiGzPnr4Z82S+7ZfZ9Ts4NGU4e/i7A=="
+    "linux-x64": "sha512-vuOeFO7OxCuF0I+5UOq0nMG5BUpDrOcdBR9aCK18bYtMgyvzWIvfRLImPnb4WmlWdYsELoMwYOI+ruYRoUn7aw==",
+    "linux-arm64": "sha512-1Wpw+kltneyN47fhQAj+KPxrWrYh7QmX1ZaAU4J86v/GF6gSaolRj4NtuAlHIqO09ANvN7gRU7XQuE4vWevv9g=="
   }
 }
