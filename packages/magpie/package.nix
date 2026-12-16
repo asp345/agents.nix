@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  makeWrapper,
 }:
 
 let
@@ -28,9 +29,13 @@ stdenv.mkDerivation {
   dontStrip = true;
   dontPatchELF = true;
 
+  nativeBuildInputs = [ makeWrapper ];
+
   installPhase = ''
     runHook preInstall
-    install -Dm755 $src $out/bin/magpie
+    install -Dm755 $src $out/libexec/magpie
+    makeWrapper $out/libexec/magpie $out/bin/magpie \
+      --set-default MAGPIE_NO_STATS 1
     runHook postInstall
   '';
 
