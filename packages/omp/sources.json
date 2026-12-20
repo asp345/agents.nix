@@ -1,7 +1,7 @@
 {
-  "version": "19.8.4",
+  "version": "19.8.6",
   "hashes": {
-    "linux-x64": "sha256-uY1eBwPv151H+f1u4SSRd6JGFHApfRx4JqjbvA4kFho=",
-    "linux-arm64": "sha256-Edgit9u5DM2UfNQA+TScvWvd9iLPH48EccvAfpdEMG4="
+    "linux-x64": "sha256-22FELLiS/xV3EkJDIlUSGlatwW+CBNvg9P2NwELjbRQ=",
+    "linux-arm64": "sha256-8QEpuxDyNiflMtBF6oMWPF5tAu1tnCV5N39DSIzC8ds="
   }
 }
