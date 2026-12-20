@@ -1,7 +1,7 @@
 {
-  "version": "0.1.6963",
+  "version": "0.1.6988",
   "hashes": {
-    "linux-amd64": "sha256-bPg4fE31n2e1svllgjkLlSpGRtcBw9/UZPZL8eChU6w=",
-    "linux-arm64": "sha256-elD+cDYB12/m01iVRXlVeUyFScLIcyFFRfp7xecVjMU="
+    "linux-amd64": "sha256-QhPRs60FRc77LKmNp2Smp0R7O3pbCg+DdbHBcs51TbY=",
+    "linux-arm64": "sha256-K53d8w2dK47DZQJxqJXU8SzQ4TpJxOjB/ckJTxRwZGc="
   }
 }
