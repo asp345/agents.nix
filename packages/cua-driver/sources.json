@@ -1,7 +1,7 @@
 {
-  "version": "0.83.0",
+  "version": "0.84.0",
   "hashes": {
-    "linux-x86_64": "sha256-/rK5co3XCd3BkGdjMMC2A1RxDG7z02zNNRng2pfHQ8U=",
-    "linux-arm64": "sha256-vtScwDaqoECQqvzWUC6ksMyJeZJ1oEYFfnH9S5r+WoE="
+    "linux-x86_64": "sha256-v/SW2qOIQKB35aCO5+nmZJg4OG317J7xf3MrcReLU3Y=",
+    "linux-arm64": "sha256-vIEl21WIOjYhtzhsGLuxYgXC9C1rh+RlDJ+KzTE05jc="
   }
 }
