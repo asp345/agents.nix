@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  patchelf,
   unzip,
   wrapGAppsHook3,
   alsa-lib,
@@ -79,6 +80,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
+    patchelf
     unzip
     wrapGAppsHook3
   ];
@@ -119,10 +121,14 @@ stdenv.mkDerivation {
     install -Dm644 THIRD_PARTY_NOTICES.md $out/share/doc/alma/THIRD_PARTY_NOTICES.md
 
     makeWrapper $out/lib/alma/alma $out/bin/alma \
-      "''${gappsWrapperArgs[@]}" \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
+      "''${gappsWrapperArgs[@]}"
 
     runHook postInstall
+  '';
+
+  # alma loads GTK/WebKit and other GUI libraries with purego dlopen, so they are not in DT_NEEDED.
+  postFixup = ''
+    patchelf --set-rpath ${lib.makeLibraryPath runtimeLibs} $out/lib/alma/alma
   '';
 
   doInstallCheck = true;
