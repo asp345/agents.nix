@@ -3,15 +3,13 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-  inputs.patchelf = {
-    url = "github:NixOS/patchelf/0.19.3";
+  inputs.patchelf-rs = {
+    url = "github:asp345/patchelf-rs/v0.1.0";
     inputs.nixpkgs.follows = "nixpkgs";
-    inputs.flake-parts.follows = "";
-    inputs.git-hooks-nix.follows = "";
   };
 
   outputs =
-    { nixpkgs, patchelf, ... }:
+    { nixpkgs, patchelf-rs, ... }:
     let
       inherit (nixpkgs) lib;
       forAllSystems = lib.genAttrs [
@@ -21,19 +19,7 @@
       callPackages =
         pkgs:
         let
-          # patchelf 0.19.3's ET_EXEC rewrite lowers PT_LOAD vaddr on aarch64
-          # (NixOS/patchelf#622, #685); apply the pending EOF PT_LOAD fix.
-          pinnedPatchelf =
-            let
-              base = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
-            in
-            if pkgs.stdenv.hostPlatform.isAarch64 then
-              base.overrideAttrs (old: {
-                patches = (old.patches or [ ]) ++ [ ./patches/patchelf-0.19.3-eof-load.patch ];
-                doCheck = false;
-              })
-            else
-              base;
+          pinnedPatchelf = patchelf-rs.packages.${pkgs.stdenv.buildPlatform.system}.patchelf-rs;
         in
         {
           pi = pkgs.callPackage ./packages/pi/package.nix { };

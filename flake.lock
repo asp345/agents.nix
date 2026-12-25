@@ -16,33 +16,31 @@
         "type": "github"
       }
     },
-    "patchelf": {
+    "patchelf-rs": {
       "inputs": {
-        "flake-parts": [],
-        "git-hooks-nix": [],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1793396172,
-        "narHash": "sha256-jeHuH5wi8yEs148ApY636xkVhp4jT5tRZHTluW4AQtY=",
-        "owner": "NixOS",
-        "repo": "patchelf",
-        "rev": "2b4b49d36b62690860414dd127f567be4f1f3208",
+        "lastModified": 1798188454,
+        "narHash": "sha256-kBFkRyUM+R3+P1wjlkel3ojRWQbtorOYa9cphdK/4CA=",
+        "owner": "asp345",
+        "repo": "patchelf-rs",
+        "rev": "cdc0a90336ccd20d1941f45f4daded65462a3965",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "0.19.3",
-        "repo": "patchelf",
+        "owner": "asp345",
+        "ref": "v0.1.0",
+        "repo": "patchelf-rs",
         "type": "github"
       }
     },
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "patchelf": "patchelf"
+        "patchelf-rs": "patchelf-rs"
       }
     }
   },
