@@ -32,6 +32,8 @@
         cua-driver = pkgs.callPackage ./packages/cua-driver/package.nix { };
         rtk = pkgs.callPackage ./packages/rtk/package.nix { };
         antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
+        alma = pkgs.callPackage ./packages/alma/package.nix { };
+        alma-server = pkgs.callPackage ./packages/alma-server/package.nix { };
       };
     in
     {
