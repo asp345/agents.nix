@@ -21,7 +21,19 @@
       callPackages =
         pkgs:
         let
-          pinnedPatchelf = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
+          # patchelf 0.19.3's ET_EXEC rewrite lowers PT_LOAD vaddr on aarch64
+          # (NixOS/patchelf#622, #685); apply the pending EOF PT_LOAD fix.
+          pinnedPatchelf =
+            let
+              base = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
+            in
+            if pkgs.stdenv.hostPlatform.isAarch64 then
+              base.overrideAttrs (old: {
+                patches = (old.patches or [ ]) ++ [ ./patches/patchelf-0.19.3-eof-load.patch ];
+                doCheck = false;
+              })
+            else
+              base;
         in
         {
           pi = pkgs.callPackage ./packages/pi/package.nix { };
