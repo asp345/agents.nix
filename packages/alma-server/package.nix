@@ -4,6 +4,7 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  patchelf,
   libgcc,
 }:
 
@@ -28,6 +29,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoPatchelfHook
     makeWrapper
+    patchelf
   ];
 
   buildInputs = [
@@ -45,6 +47,10 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
   dontStrip = true;
+
+  preFixup = ''
+    export PATH=${lib.makeBinPath [ patchelf ]}:$PATH
+  '';
 
   installPhase = ''
     runHook preInstall

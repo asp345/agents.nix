@@ -18,23 +18,28 @@
         "x86_64-linux"
         "aarch64-linux"
       ];
-      callPackages = pkgs: {
-        pi = pkgs.callPackage ./packages/pi/package.nix { };
-        pig = pkgs.callPackage ./packages/pig/package.nix { };
-        omp = pkgs.callPackage ./packages/omp/package.nix { };
-        dsh = pkgs.callPackage ./packages/dsh/package.nix { };
-        claude-code = pkgs.callPackage ./packages/claude-code/package.nix { };
-        opencode = pkgs.callPackage ./packages/opencode/package.nix {
-          patchelf = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
+      callPackages =
+        pkgs:
+        let
+          pinnedPatchelf = patchelf.packages.${pkgs.stdenv.buildPlatform.system}.patchelf;
+        in
+        {
+          pi = pkgs.callPackage ./packages/pi/package.nix { };
+          pig = pkgs.callPackage ./packages/pig/package.nix { };
+          omp = pkgs.callPackage ./packages/omp/package.nix { };
+          dsh = pkgs.callPackage ./packages/dsh/package.nix { };
+          claude-code = pkgs.callPackage ./packages/claude-code/package.nix { };
+          opencode = pkgs.callPackage ./packages/opencode/package.nix {
+            patchelf = pinnedPatchelf;
+          };
+          magpie = pkgs.callPackage ./packages/magpie/package.nix { };
+          codex = pkgs.callPackage ./packages/codex/package.nix { };
+          cua-driver = pkgs.callPackage ./packages/cua-driver/package.nix { };
+          rtk = pkgs.callPackage ./packages/rtk/package.nix { };
+          antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
+          alma = pkgs.callPackage ./packages/alma/package.nix { patchelf = pinnedPatchelf; };
+          alma-server = pkgs.callPackage ./packages/alma-server/package.nix { patchelf = pinnedPatchelf; };
         };
-        magpie = pkgs.callPackage ./packages/magpie/package.nix { };
-        codex = pkgs.callPackage ./packages/codex/package.nix { };
-        cua-driver = pkgs.callPackage ./packages/cua-driver/package.nix { };
-        rtk = pkgs.callPackage ./packages/rtk/package.nix { };
-        antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
-        alma = pkgs.callPackage ./packages/alma/package.nix { };
-        alma-server = pkgs.callPackage ./packages/alma-server/package.nix { };
-      };
     in
     {
       packages = forAllSystems (

@@ -120,15 +120,18 @@ stdenv.mkDerivation {
     install -Dm644 alma-256x256.png $out/share/icons/hicolor/256x256/apps/alma.png
     install -Dm644 THIRD_PARTY_NOTICES.md $out/share/doc/alma/THIRD_PARTY_NOTICES.md
 
-    makeWrapper $out/lib/alma/alma $out/bin/alma \
-      "''${gappsWrapperArgs[@]}"
-
     runHook postInstall
+  '';
+
+  preFixup = ''
+    export PATH=${lib.makeBinPath [ patchelf ]}:$PATH
   '';
 
   # alma loads GTK/WebKit and other GUI libraries with purego dlopen, so they are not in DT_NEEDED.
   postFixup = ''
-    patchelf --set-rpath ${lib.makeLibraryPath runtimeLibs} $out/lib/alma/alma
+    makeWrapper $out/lib/alma/alma $out/bin/alma \
+      "''${gappsWrapperArgs[@]}"
+    ${lib.getExe' patchelf "patchelf"} --set-rpath ${lib.makeLibraryPath runtimeLibs} $out/lib/alma/alma
   '';
 
   doInstallCheck = true;
