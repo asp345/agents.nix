@@ -16,31 +16,9 @@
         "type": "github"
       }
     },
-    "patchelf-rs": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798188454,
-        "narHash": "sha256-kBFkRyUM+R3+P1wjlkel3ojRWQbtorOYa9cphdK/4CA=",
-        "owner": "asp345",
-        "repo": "patchelf-rs",
-        "rev": "cdc0a90336ccd20d1941f45f4daded65462a3965",
-        "type": "github"
-      },
-      "original": {
-        "owner": "asp345",
-        "ref": "v0.1.0",
-        "repo": "patchelf-rs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
-        "patchelf-rs": "patchelf-rs"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
