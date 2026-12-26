@@ -24,7 +24,11 @@ jobs:
         run: |
           for script in packages/*/update.sh; do
             echo "$script"
-            "$script"
+            if ! "$script"; then
+              echo "::warning::$script failed"
+              git checkout -- "$(dirname "$script")"
+              git clean -fdq -- "$(dirname "$script")"
+            fi
           done
           if git diff --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
