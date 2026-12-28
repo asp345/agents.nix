@@ -46,7 +46,7 @@ stdenv.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 cua-driver cua-cursor-theme -t $out/bin
+    install -Dm755 cua-driver -t $out/bin
     runHook postInstall
   '';
 
