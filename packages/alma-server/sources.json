@@ -1,7 +1,7 @@
 {
-  "version": "0.4.3192",
+  "version": "0.4.3198",
   "hashes": {
-    "linux-x64": "sha256-TlyvJ+vmtXXu4ouaOGGQYewq7hy43zTs07RO+16i6ac=",
-    "linux-arm64": "sha256-q8HYj3DTVPc+t14G/geqOBUK43jasL+O/oUjgvuOy4E="
+    "linux-x64": "sha256-VwWUwsfv6mmv3F+DuS43ZhwY97Hvpnqghztef3AtmH4=",
+    "linux-arm64": "sha256-82HBE87a1wQQBETZR2VlYHX5LRid2PnqoD8LSXCSjIo="
   }
 }
