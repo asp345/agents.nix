@@ -21,7 +21,7 @@ Home Manager:
   imports = [ inputs.agents.homeManagerModules.magpie ];
   services.magpie = {
     enable = true;
-    webKey = "…";
+    webKey = "…"; # or webKeyFile = config.age.secrets.magpie-web-key.path;
   };
 }
 ```
