@@ -33,6 +33,7 @@
           antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
           alma = pkgs.callPackage ./packages/alma/package.nix { patchelf = patchelfRs; };
           alma-server = pkgs.callPackage ./packages/alma-server/package.nix { patchelf = patchelfRs; };
+          akproxy = pkgs.callPackage ./packages/akproxy/package.nix { };
         };
     in
     {
@@ -57,5 +58,6 @@
       homeManagerModules.codex = import ./modules/codex.nix;
       homeManagerModules.magpie = import ./modules/magpie.nix;
       homeManagerModules.alma-server = import ./modules/alma-server.nix;
+      homeManagerModules.akproxy = import ./modules/akproxy.nix;
     };
 }
