@@ -32,6 +32,7 @@
           rtk = pkgs.callPackage ./packages/rtk/package.nix { };
           antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
           alma = pkgs.callPackage ./packages/alma/package.nix { patchelf = patchelfRs; };
+          orca-ide = pkgs.callPackage ./packages/orca-ide/package.nix { };
           alma-server = pkgs.callPackage ./packages/alma-server/package.nix { patchelf = patchelfRs; };
           akproxy = pkgs.callPackage ./packages/akproxy/package.nix { };
         };
